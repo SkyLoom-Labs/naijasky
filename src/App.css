@@ -23,3 +23,6 @@
 .error { color: #ff8a80; }
 .footer { margin-top: 24px; font-size: .75rem; opacity: .7; line-height: 1.5; }
 .footer a { color: #fbb12c; }
+
+.fcond { display: flex; align-items: center; gap: 6px; }
+.fcond svg { color: #fbb12c; flex-shrink: 0; }
