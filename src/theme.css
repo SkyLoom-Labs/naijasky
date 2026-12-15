@@ -1,0 +1,20 @@
+body { background: #060b22; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(140% 45% at 50% 108%, rgba(251,177,44,.5), transparent 70%),
+    radial-gradient(80% 50% at 105% -5%, rgba(70,100,255,.35), transparent 70%),
+    radial-gradient(70% 40% at -10% 35%, rgba(40,70,200,.18), transparent 70%),
+    linear-gradient(180deg, #060b22 0%, #0a1230 60%, #121a38 100%);
+}
+.app .logo { margin-bottom: 18px; }
+.logo svg { display: block; width: 140px; height: 24px; margin-bottom: -8px; }
+.app .logo h1 { margin: 0; font-size: 2rem; letter-spacing: -.02em; line-height: 1.1; }
+.logo p { margin: 4px 0 0; font-size: .65rem; letter-spacing: .28em; opacity: .55; }
+.card { position: relative; overflow: hidden; }
+.card > *:not(.scene) { position: relative; z-index: 1; }
+.scene {
+  position: absolute; right: 0; top: 0; width: 60%; height: 58%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}

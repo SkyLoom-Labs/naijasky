@@ -1,3 +1,5 @@
+import Logo from "./components/Logo";
+import "./theme.css";
 import { useEffect, useState } from "react";
 import { CITIES } from "./config/cities";
 import { getWeather, getDust } from "./lib/api";
@@ -29,7 +31,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <h1>Naija<span>Sky</span></h1>
+      <Logo />
       <div className="tabs">
         {Object.keys(CITIES).map((name) => (
           <button
