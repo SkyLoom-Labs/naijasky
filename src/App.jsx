@@ -1,3 +1,4 @@
+import Background from "./components/Background";
 import Logo from "./components/Logo";
 import "./theme.css";
 import { useEffect, useState } from "react";
@@ -55,7 +56,7 @@ export default function App() {
       <p className="footer">
         Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>.
         Dust: <a href="https://atmosphere.copernicus.eu/">Copernicus CAMS</a> model
-        data (≈45 km resolution), not station observations.
+        data (≈45 km resolution), not station observations. Background photos are illustrative stock images and may not exactly match current conditions.
       </p>
     </div>
   );

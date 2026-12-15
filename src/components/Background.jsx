@@ -1,0 +1,20 @@
+import { useRef } from "react";
+import { pickBackground } from "../lib/background";
+
+export default function Background({ current }) {
+  const last = useRef(null);
+  if (current) last.current = current;
+  const cur = last.current;
+  if (!cur) return null;
+  const override = new URLSearchParams(window.location.search).get("bg");
+  const name = pickBackground(cur, override);
+  return (
+    <div
+      className="bg"
+      style={{
+        backgroundImage: `linear-gradient(rgba(6,11,34,.55), rgba(6,11,34,.78)), url(/bg/${name}.jpg)`,
+      }}
+      aria-hidden="true"
+    />
+  );
+}
