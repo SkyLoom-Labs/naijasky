@@ -46,15 +46,15 @@ function cachedFetch(key, url, label) {
 export function getWeather({ lat, lon }) {
   const url =
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
-    `&current=temperature_2m,relative_humidity_2m,wind_speed_10m` +
+    `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,is_day` +
     `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum` +
     `&timezone=${TZ}`;
-  return cachedFetch(`naijasky:v1:weather:${lat},${lon}`, url, "Weather API");
+  return cachedFetch(`naijasky:v2:weather:${lat},${lon}`, url, "Weather API");
 }
 
 export function getDust({ lat, lon }) {
   const url =
     `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}` +
     `&current=dust&timezone=${TZ}`;
-  return cachedFetch(`naijasky:v1:dust:${lat},${lon}`, url, "Air quality API");
+  return cachedFetch(`naijasky:v2:dust:${lat},${lon}`, url, "Air quality API");
 }
