@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { CITIES } from "./config/cities";
 import { getWeather, getDust } from "./lib/api";
 import CityCard from "./components/CityCard";
+import Forecast from "./components/Forecast";
 import "./App.css";
 
 export default function App() {
@@ -43,6 +44,12 @@ export default function App() {
       {error && <p className="msg error">Couldn't load data: {error}</p>}
       {!data && !error && <p className="msg">Loading…</p>}
       {data && <CityCard name={city} weather={data.weather} dust={data.dust} />}
+      {data && (
+        <Forecast
+          daily={data.weather.daily}
+          units={data.weather.daily_units}
+        />
+      )}
       <p className="footer">
         Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>.
         Dust: <a href="https://atmosphere.copernicus.eu/">Copernicus CAMS</a> model
