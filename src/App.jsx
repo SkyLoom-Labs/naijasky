@@ -30,6 +30,22 @@ export default function App() {
     };
   }, [city]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const id = setInterval(() => {
+      const c = CITIES[city];
+      Promise.all([getWeather(c), getDust(c)])
+        .then(([weather, dust]) => {
+          if (!cancelled) setData({ weather, dust });
+        })
+        .catch(() => {});
+    }, 5 * 60 * 1000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [city]);
+
   return (
     <div className="app">
       <Background current={data?.weather?.current} />
