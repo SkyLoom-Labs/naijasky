@@ -24,4 +24,4 @@ body::before {
 
 .bg { position: fixed; inset: 0; z-index: -1; background-size: cover; background-position: center; background-repeat: no-repeat; }
 .card, .forecast { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-body::before { display: none !important; }
+.card.night { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
