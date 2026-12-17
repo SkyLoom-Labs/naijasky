@@ -25,3 +25,9 @@ body::before {
 .bg { position: fixed; inset: 0; z-index: -1; background-size: cover; background-position: center; background-repeat: no-repeat; }
 .card, .forecast { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .card.night { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.harmattan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.hm-label { font-size: .85rem; color: rgba(243,246,255,.8); }
+.hm-badge { padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.harmattan.likely .hm-badge { background: #fbb12c; color: #1a1200; }
+.harmattan.possible .hm-badge { border: 1px solid rgba(243,246,255,.55); color: rgba(243,246,255,.9); }
+.harmattan.unlikely .hm-badge { padding-left: 0; padding-right: 0; font-weight: 500; color: rgba(243,246,255,.55); }

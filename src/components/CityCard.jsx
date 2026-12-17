@@ -1,9 +1,12 @@
 
+import { harmattanLevel, HARMATTAN_LABEL } from "../lib/harmattan";
+
 export default function CityCard({ name, weather, dust }) {
   const cur = weather.current;
   const u = weather.current_units;
   const d = dust.current;
   const du = dust.current_units;
+  const level = harmattanLevel(cur.relative_humidity_2m, d.dust);
   const hour = Number(cur.time.slice(11, 13));
   const real = cur.is_day == null ? hour >= 6 && hour < 18 : cur.is_day === 1;
   const isDay = real;
@@ -30,6 +33,12 @@ export default function CityCard({ name, weather, dust }) {
           </strong>
         </div>
       </div>
+      {level && (
+        <div className={"harmattan " + level}>
+          <span className="hm-label">{HARMATTAN_LABEL}</span>
+          <span className="hm-badge">{level[0].toUpperCase() + level.slice(1)}</span>
+        </div>
+      )}
       <p className="meta">Updated {cur.time.replace("T", " ")} · Model data</p>
     </section>
   );
