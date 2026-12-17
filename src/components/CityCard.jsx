@@ -1,4 +1,3 @@
-import Scene from "./Scene";
 
 export default function CityCard({ name, weather, dust }) {
   const cur = weather.current;
@@ -10,7 +9,6 @@ export default function CityCard({ name, weather, dust }) {
   const isDay = real;
   return (
     <section className={`card ${isDay ? "day" : "night"}`}>
-      <Scene isDay={isDay} />
       <h2>{name}</h2>
       <div className="temp">
         {Math.round(cur.temperature_2m)}

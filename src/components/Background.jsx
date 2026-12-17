@@ -12,7 +12,7 @@ export default function Background({ current }) {
     <div
       className="bg"
       style={{
-        backgroundImage: `linear-gradient(rgba(6,11,34,.55), rgba(6,11,34,.78)), url(/bg/${name}.jpg)`,
+        backgroundImage: `linear-gradient(rgba(6,11,34,.25), rgba(6,11,34,.45)), url(/bg/${name}.jpg)`,
       }}
       aria-hidden="true"
     />
