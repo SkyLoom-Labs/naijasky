@@ -1,0 +1,8 @@
+.method-page h2 { margin: 18px 0 8px; font-size: 1.5rem; }
+.method-page p { line-height: 1.55; margin: 0 0 12px; }
+.method-page a { color: #fbb12c; }
+.method-page .method { padding: 16px; }
+.method-page .method h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; opacity: .9; }
+.method-page .method ul { list-style: disc; margin: 0 0 12px; padding-left: 20px; }
+.method-page .method li { display: list-item; padding: 4px 0; border-top: 0; line-height: 1.5; }
+.method-page .method > :last-child { margin-bottom: 0; }

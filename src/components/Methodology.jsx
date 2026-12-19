@@ -1,3 +1,4 @@
+import "./Methodology.css";
 import { useEffect } from "react";
 
 export default function Methodology() {
