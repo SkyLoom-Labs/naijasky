@@ -48,7 +48,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Background current={data?.weather?.current} />
+      <Background current={data?.weather?.current} daily={data?.weather?.daily} />
       <Logo />
       <div className="tabs">
         {Object.keys(CITIES).map((name) => (

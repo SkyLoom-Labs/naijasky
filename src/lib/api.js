@@ -47,9 +47,9 @@ export function getWeather({ lat, lon }) {
   const url =
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
     `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,is_day,weather_code` +
-    `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum` +
+    `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,sunrise,sunset` +
     `&timezone=${TZ}`;
-  return cachedFetch(`naijasky:v3:weather:${lat},${lon}`, url, "Weather API");
+  return cachedFetch(`naijasky:v4:weather:${lat},${lon}`, url, "Weather API");
 }
 
 export function getDust({ lat, lon }) {

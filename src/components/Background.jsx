@@ -1,13 +1,13 @@
 import { useRef } from "react";
 import { pickBackground } from "../lib/background";
 
-export default function Background({ current }) {
+export default function Background({ current, daily }) {
   const last = useRef(null);
-  if (current) last.current = current;
-  const cur = last.current;
+  if (current) last.current = { current, daily };
+  const cur = last.current?.current;
   if (!cur) return null;
   const override = new URLSearchParams(window.location.search).get("bg");
-  const name = pickBackground(cur, override);
+  const name = pickBackground(cur, override, last.current.daily);
   return (
     <div
       className="bg"
