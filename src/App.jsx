@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { CITIES } from "./config/cities";
 import { getWeather, getDust } from "./lib/api";
 import CityCard from "./components/CityCard";
+import Methodology from "./components/Methodology";
 import Forecast from "./components/Forecast";
 import "./App.css";
 
@@ -12,6 +13,12 @@ export default function App() {
   const [city, setCity] = useState("Akure");
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [hash, setHash] = useState(window.location.hash);
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -46,6 +53,8 @@ export default function App() {
     };
   }, [city]);
 
+  if (hash === "#methodology") return <Methodology />;
+
   return (
     <div className="app">
       <Background current={data?.weather?.current} daily={data?.weather?.daily} />
@@ -73,7 +82,8 @@ export default function App() {
       <p className="footer">
         Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>.
         Dust: <a href="https://atmosphere.copernicus.eu/">Copernicus CAMS</a> model
-        data (≈45 km resolution), not station observations. Background photos are illustrative stock images and may not exactly match current conditions.
+        data (≈45 km resolution), not station observations. Background photos are AI-generated and illustrative and may not exactly match current conditions.{" "}
+        <a href="#methodology">Methodology</a>
       </p>
     </div>
   );
